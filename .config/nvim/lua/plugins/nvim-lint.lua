@@ -9,7 +9,7 @@ vim.filetype.add({
 require("lint").linters_by_ft = { --some of these need to be installed from package manager
 	c = { "cppcheck" },
 	cpp = { "cppcheck" },
-	rust = { "clippy" },
+--	rust = { "clippy" },
 	go = { "golangci-lint" },
 	lua = { "luacheck" },
 	sh = { "shellcheck" },
