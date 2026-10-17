@@ -11,6 +11,7 @@ if vim.fn.empty(vim.fn.glob(data_dir .. "/site/autoload/plug.vim")) == 1 then
 			.. data_dir
 			.. "/site/autoload/plug.vim --create-dirs https://raw.githubusercontent.com/junegunn/vim-plug/master/plug.vim"
 	)
+	-- vim.cmd("source " .. data_dir .. "/site/autoload/plug.vim")
 	vim.o.runtimepath = vim.o.runtimepath
 	vim.cmd("autocmd VimEnter * PlugInstall --sync | source $MYVIMRC")
 end
@@ -37,6 +38,9 @@ Plug("ibhagwan/fzf-lua") --fuzzy finder and grep
 Plug("numToStr/FTerm.nvim") --floating terminal
 Plug("romgrk/barbar.nvim") --bufferline
 Plug("lukas-reineke/indent-blankline.nvim") --scope lines
+Plug("mluders/comfy-line-numbers.nvim") --better relative numbers
+Plug("nvim-mini/mini.move") --better line moves (no lag)
+Plug("nvim-mini/mini.trailspace") --highlight trailspace
 
 Plug("saghen/blink.cmp", { ["branch"] = "v1" })
 Plug("L3MON4D3/LuaSnip", { ["tag"] = "v2.5.0", ["do"] = "make install_jsregexp" })
@@ -47,6 +51,9 @@ Plug("onsails/lspkind.nvim") --icons for completion & hover
 Plug("folke/trouble.nvim") --pretty diagnostics
 Plug("smjonas/inc-rename.nvim") --better incremental changes
 Plug("rachartier/tiny-code-action.nvim") --tiny code actions
+
+Plug("mason-org/mason.nvim") --packager to install linters & lsps
+Plug("WhoIsSethDaniel/mason-tool-installer.nvim") --install them
 
 vim.call("plug#end")
 
@@ -74,8 +81,14 @@ require("plugins.fzf-lua")
 require("plugins.ibl")
 require("plugins.fterm")
 require("plugins.blink")
+require("plugins.comfy-relative-numbers")
+require("plugins.mini-move") --better line moves (no lag)
+require("plugins.mini-trailspace") --better line moves (no lag)
+
 require("lsp.lspconfig")
 require("lsp.inc-rename")
 require("lsp.lspkind")
 require("lsp.tiny-code-actions")
 require("lsp.trouble")
+require("lsp.mason")
+require("lsp.mason-tool-installer")
