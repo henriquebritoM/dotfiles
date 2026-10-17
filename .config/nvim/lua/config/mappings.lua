@@ -113,11 +113,30 @@ map({ "v", "n" }, "<Tab>", ">gv", { desc = "indent selection" })
 
 map("n", "<C-d>", "<C-d>zz", { desc = "Half page down (centered)" })
 map("n", "<C-u>", "<C-u>zz", { desc = "Half page up (centered)" })
-map("n", "<leader>nn", function() --toggle relative vs absolute line numbers
+
+
+local togle_relative_number = function() --toggle relative vs absolute line numbers
 	if vim.wo.relativenumber then
 		vim.wo.relativenumber = false
 		vim.wo.number = true
 	else
 		vim.wo.relativenumber = true
 	end
-end)
+end
+
+local togle_ghost_types = function()
+  local current_buf = vim.api.nvim_get_current_buf()
+  
+	local is_enabled = vim.lsp.inlay_hint.is_enabled({ bufnr = current_buf })
+
+  vim.lsp.inlay_hint.enable(not is_enabled, { bufnr = current_buf })
+  
+  if not is_enabled then
+    vim.notify("Ghost Types: OFF", vim.log.levels.INFO)
+  else
+    vim.notify("Ghost Types: ON", vim.log.levels.WARN)
+  end
+end
+
+map("n", "<leader>h", togle_ghost_types, { desc = "togle ghost types"})
+map("n", "<leader>nn", togle_relative_number, { desc = "Togle relative numbers" })
