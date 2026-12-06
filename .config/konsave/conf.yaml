@@ -1,0 +1,120 @@
+---
+# Konsave 2.3.0 - perfil "geral" para hb (desktop) + hb-note (notebook)
+# Plasma 6, tema Sweet / ícones Candy.
+#
+# Regra de ouro:
+#   - save   = configurações que serão aplicadas com "konsave -a"
+#   - export = temas/assets copiados direto para o sistema no "konsave -i"
+#
+# Fora deste perfil: sessão, layout de monitores, pareamento do KDE Connect,
+# perfis de energia, histórico de clipboard/notificações e IDs de dispositivo.
+
+save:
+    configs:
+        location: "$CONFIG_DIR"
+        entries:
+            - kcminputrc          # mantém [Keyboard] NumLock=0 (0 = ligar no KDE)
+            - konsolerc
+            - kdeglobals
+            - kglobalshortcutsrc
+            - krunnerrc
+            - kscreenlockerrc
+            - kwinrc
+            - kwinrulesrc
+            - plasma-org.kde.plasma.desktop-appletsrc
+            - plasmarc
+            - plasmashellrc
+            - gtkrc
+            - gtkrc-2.0
+            - breezerc
+            - spectaclerc
+            - kded5rc
+
+            # Dolphin e Kate ficam de fora de propósito: você não mudou os
+            # padrões deles. Assim o perfil não sobrescreve nada nesses apps.
+            #
+            # Opcionais:
+            # - xdg-desktop-portal-kderc   # só se quiser o detailViewIconSize
+            # - plasma-localerc            # só se as duas máquinas usam o mesmo locale
+            # - gtk-2.0                    # só se você usa apps GTK2
+
+    # GTK salvo por partes para não levar junto o "bookmarks" (atalhos com
+    # caminhos absolutos /home/hb/...).
+    gtk3:
+        location: "$CONFIG_DIR/gtk-3.0"
+        entries:
+            - assets
+            - colors.css
+            - gtk.css
+            - settings.ini
+            - window_decorations.css
+
+    gtk4:
+        location: "$CONFIG_DIR/gtk-4.0"
+        entries:
+            - assets
+            - colors.css
+            - gtk.css
+            - settings.ini
+            - window_decorations.css
+
+    app_layouts:
+        location: "$HOME/.local/share/kxmlgui5"
+        entries:
+            - konsole
+            # - dolphin                  # descomente depois de personalizar a toolbar
+            # - kate                     # idem
+
+    autostart:
+        location: "$CONFIG_DIR/autostart"
+        entries:
+            # Só apps que devem iniciar nas DUAS máquinas.
+            # Ex.: jetbrains-toolbox.desktop (o Exec atual tem caminho absoluto /home/hb/...)
+
+export:
+    share_folder:
+        location: "$SHARE_DIR"
+        entries:
+            - plasma
+            - konsole
+            - color-schemes
+            - aurorae
+            - icons
+            - wallpapers
+            - fonts          # JetBrains Mono Nerd Font (usada no Konsole/VS Code)
+            # - kio          # ações de serviço do Dolphin
+            # - kwin         # scripts/efeitos do KWin
+            # - sounds       # sons personalizados
+
+    home_folder:
+        location: "$HOME/"
+        entries:
+            - .icons
+            # - .fonts
+            # - .themes
+
+# ---------------------------------------------------------------------------
+# Perfil LOCAL (exemplo para criar um "hb-local" ou "note-local"):
+#
+# save:
+#   configs:
+#     entries:
+#       - kscreenrc
+#       - kwinoutputconfig.json
+#       - powermanagementprofilesrc
+#       - plasma-localerc
+#       - xdg-desktop-portal-kderc
+#       - ksmserverrc          # só se quiser restaurar a sessão
+#       - kdeconnect           # só se quiser o pareamento
+#   autostart:
+#     entries:
+#       - jetbrains-toolbox.desktop
+#
+# Aplique primeiro o geral e depois o local:
+#   konsave -a hb-geral
+#   konsave -a hb-local
+#
+# Importante: "konsave -a" copia a pasta inteira de cada seção. Portanto o
+# perfil local deve conter SOMENTE os arquivos específicos daquela máquina.
+# ---------------------------------------------------------------------------
+...
