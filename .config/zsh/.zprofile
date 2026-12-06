@@ -59,7 +59,8 @@ export LESS_TERMCAP_ue="$(printf '%b' '[0m')"
 # things to path
 typeset -U path # No duplicates
 # export PATH="$XDG_CONFIG_HOME/scripts:$PATH" # don't know how to use it
-path+=("$CARGO_HOME/bin")
+path+=("$CARGO_HOME/bin:")
+path+=("$HOME/.opencode/bin:")
 
 path+=(".")
 export PATH
