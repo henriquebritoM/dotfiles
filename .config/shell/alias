@@ -5,4 +5,5 @@ alias \
  ..="cd .." \
 grep="grep --color=auto" \
 clear="clear && showBanner" \
-vim="nvim"
+vim="nvim" \
+history="fc -l 1"
