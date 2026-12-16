@@ -58,6 +58,7 @@ local options = {
 	undofile = true, --undos are saved to file
 	undodir = undodir,
 	autowrite = false,
+	autoread = true,
 
 	-- ─── Performance & Behaviour ────
 	smoothscroll = true,
