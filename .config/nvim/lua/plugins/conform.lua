@@ -12,5 +12,6 @@ require("conform").setup({
 		yaml = { "prettier" },
 		toml = { "taplo" },
 		sh = { "shfmt" },
+		terraform = { "terraform_fmt" },
 	},
 })

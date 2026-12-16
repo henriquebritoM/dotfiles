@@ -11,6 +11,10 @@ require("nvim-tree").setup({
 		update_cwd = true,
 		update_root = true,
 	},
+
+	git = {
+		ignore = false,
+	},
 })
 
 vim.g.nvim_tree_respect_buf_cwd = 1

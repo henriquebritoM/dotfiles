@@ -18,7 +18,7 @@ map("n", "<S-l>", "<Cmd>BufferNext<CR>", { desc = "previous buffer" }) --goto pr
 map("n", "<S-h>", "<Cmd>BufferPrevious<CR>", { desc = "next buffer" }) --goto next buffer (right)
 map("n", "<leader>q", ":BufferClose<CR>", { desc = "close buffer" }) --close current buffer (better than :q)
 map("n", "<leader>Q", ":BufferClose!<CR>", { desc = "force close buffer" }) --force close buffer
-map("n", "<leader>U", "::bufdo bd<CR>", { desc = "close all buffers" }) --close all
+map("n", "<leader>U", "<Cmd>bufdo bd<CR>", { desc = "close all buffers" }) --close all
 map("n", "<leader>vs", ":vsplit<CR>:bnext<CR>", { desc = "vertical split & open next buffer" }) --ver split + open next buffer
 
 -- buffer position nav + reorder

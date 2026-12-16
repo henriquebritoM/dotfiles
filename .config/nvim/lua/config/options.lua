@@ -1,17 +1,10 @@
 local cwords = "if,else,while,do,for,switch"
-local rustwords = "enum,match,loop,impl,mod"
 
 local undodir = vim.fn.expand("~/.vim/undodir")
 if
 	vim.fn.isdirectory(undodir) == 0 -- create undodir if nonexistent
 then
 	vim.fn.mkdir(undodir, "p")
-end
-
--- Used to select all columns past 80
-local colorcolumns = {}
-for i = 80, 253, 1 do
-	table.insert(colorcolumns, i)
 end
 
 local options = {
@@ -56,7 +49,7 @@ local options = {
 	-- ─── Folding ────
 	foldmethod = "expr",
 	foldlevel = 99, --disable folding, lower #s enable
-	foldexpr = "nvim_treesitter#foldexpr()",
+	foldexpr = "v:lua.vim.treesitter.foldexpr()",
 
 	-- ─── Files & History ────
 	swapfile = false, --swap just gets in the way, usually

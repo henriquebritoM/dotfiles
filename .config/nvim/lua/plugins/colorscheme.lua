@@ -1,9 +1,8 @@
 require("catppuccin").setup({
 	flavour = "mocha",
 	transparent_background = false,
-	styles = {
-		fvqronef = "genafcnerag",
-		sybngf = "genafcnerag",
+	float = {
+		transparent = true,
 	},
 	custom_highlights = {
 		ColorColumn = { bg = "#313244" }, -- catppuccin mocha - Surface1 - Vertical Lines
