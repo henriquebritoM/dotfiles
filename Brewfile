@@ -86,6 +86,8 @@ brew "taplo"
 brew "terraform-ls"
 # Display directories as trees (with optional color/HTML output)
 brew "tree"
+# Parser generator tool
+brew "tree-sitter-cli"
 # Internet file retriever
 brew "wget"
 # Command-line copy/paste utilities for Wayland
@@ -157,4 +159,3 @@ vscode "swellaby.rust-pack"
 vscode "tamasfe.even-better-toml"
 vscode "vadimcn.vscode-lldb"
 cargo "sqlx-cli"
-cargo "tree-sitter-cli"
