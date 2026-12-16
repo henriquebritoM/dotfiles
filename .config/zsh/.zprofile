@@ -1,4 +1,3 @@
-#!/bin/sh
 # env vars to set on login, zsh settings in ~/config/zsh/.zshrc
 # add `export ZDOTDIR="$HOME/.config/zsh"` to /etc/zsh/zshenv in order to place this file at .config/zsh/.zprofile
 
@@ -14,6 +13,7 @@ export BROWSER="firefox"
 export XDG_CONFIG_HOME="$HOME/.config"
 export XDG_DATA_HOME="$HOME/.local/share"
 export XDG_CACHE_HOME="$HOME/.cache"
+export XDG_STATE_HOME="$HOME/.local/state"
 
 # bootstrap .zshrc to ~/.config/zsh/.zshrc, any other zsh config files can also reside here
 export ZDOTDIR="$XDG_CONFIG_HOME/zsh"
@@ -38,11 +38,9 @@ export GOMODCACHE="$XDG_CACHE_HOME/go/mod"
 export PARALLEL_HOME="$XDG_CONFIG_HOME/parallel"
 export FFMPEG_DATADIR="$XDG_CONFIG_HOME/ffmpeg"
 # export WINEPREFIX="$XDG_DATA_HOME/wineprefixes/default" # I don't use wine, but this is nice to keep
-export DATE=$(date "+%A, %B %e  %_I:%M%P")
 export DOCKER_CONFIG="$XDG_CONFIG_HOME"/docker
 
-# batcat = bat on debian, as bat is a name already taken on debian
-export FZF_DEFAULT_OPTS="--style minimal --color 16 --layout=reverse --height 30% --preview='batcat -p --color=always {}'"
+export FZF_DEFAULT_OPTS="--style minimal --color 16 --layout=reverse --height 30% --preview='bat -p --color=always {}'"
 export FZF_CTRL_R_OPTS="--style minimal --color 16 --info inline --no-sort --no-preview" # separate opts for history widget
 export MANPAGER="less -R --use-color -Dd+r -Du+b" # colored man pages
 
@@ -59,8 +57,8 @@ export LESS_TERMCAP_ue="$(printf '%b' '[0m')"
 # things to path
 typeset -U path # No duplicates
 # export PATH="$XDG_CONFIG_HOME/scripts:$PATH" # don't know how to use it
-path+=("$CARGO_HOME/bin:")
-path+=("$HOME/.opencode/bin:")
+path+=("$CARGO_HOME/bin")
+path+=("$HOME/.opencode/bin")
 
 path+=(".")
 export PATH

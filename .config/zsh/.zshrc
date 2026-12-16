@@ -1,6 +1,7 @@
 # main zsh settings. env in ~/.zprofile
 # read second
 
+eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv zsh)"
 
 # source global shell alias & variables files
 [ -f "$XDG_CONFIG_HOME/shell/alias" ] && source "$XDG_CONFIG_HOME/shell/alias"
@@ -17,7 +18,7 @@ autoload -U colors && colors
 zstyle ':completion:*' menu select # tab opens cmp menu
 zstyle ':completion:*' special-dirs true # force . and .. to show in cmp menu
 zstyle ':completion:*' list-colors ${(s.:.)LS_COLORS} ma=0\;33 # colorize cmp menu
-# zstyle ':completion:*' file-list true # more detailed list
+zstyle ':completion:*' file-list true # more detailed list
 zstyle ':completion:*' squeeze-slashes false # explicit disable to allow /*/ expansion
 
 # main opts
@@ -37,7 +38,8 @@ stty stop undef # disable accidental ctrl s
 ## Histórico
 HISTSIZE=1000000
 SAVEHIST=1000000
-HISTFILE="$XDG_CACHE_HOME/zsh_history" # move histfile to cache
+HISTFILE="$XDG_STATE_HOME/zsh/history"
+[[ -d "$XDG_STATE_HOME/zsh" ]] || mkdir -p "$XDG_STATE_HOME/zsh"
 
 setopt HIST_IGNORE_ALL_DUPS
 setopt HIST_SAVE_NO_DUPS
@@ -124,4 +126,9 @@ showBanner
 # syntax highlighting
 # requires zsh-syntax-highlighting package
 # source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh # arch, I think
-source /usr/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh # debian
+# system clipboard for ZLE vi mode (Wayland)
+export ZSH_SYSTEM_CLIPBOARD_USE_WL_CLIPBOARD='true'
+source "$HOMEBREW_PREFIX/share/zsh-system-clipboard/zsh-system-clipboard.zsh"
+
+source "$HOMEBREW_PREFIX/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
+source "$HOMEBREW_PREFIX/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"

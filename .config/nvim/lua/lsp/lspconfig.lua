@@ -12,6 +12,25 @@ vim.lsp.config("lua_ls", {
 	},
 })
 
+vim.lsp.config("yamlls", {
+	settings = {
+		yaml = {
+			schemas = {
+				kubernetes = {
+					"**/k8s/*.yaml",
+					"**/k8s/*.yml",
+					"**/kubernetes/*.yaml",
+					"**/kubernetes/*.yml",
+					"**/manifests/*.yaml",
+					"**/manifests/*.yml",
+					"*.k8s.yaml",
+					"*.k8s.yml",
+				},
+			},
+		},
+	},
+})
+
 vim.lsp.enable({
 	"lua_ls",
 	"gopls",
@@ -22,6 +41,9 @@ vim.lsp.enable({
 	"ansiblels",
 	"taplo",
 	"biome",
+	"terraformls",
+	"dockerls",
+	"docker_compose_language_service",
 })
 
 require("luasnip.loaders.from_vscode").lazy_load()

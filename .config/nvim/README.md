@@ -1,6 +1,7 @@
 requirements:
 - luarocks
 - golang
+- tree-sitter-cli (>= 0.26.1, via cargo)
 - batcat
 - npm :(
 - python3-venv

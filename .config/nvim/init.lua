@@ -25,7 +25,7 @@ Plug("catppuccin/nvim", { ["as"] = "catppuccin" }) --colorscheme
 Plug("nvim-lualine/lualine.nvim") --statusline
 Plug("nvim-tree/nvim-web-devicons") --pretty icons
 Plug("folke/which-key.nvim") --mappings popup
-Plug("nvim-treesitter/nvim-treesitter") --improved syntax
+Plug("nvim-treesitter/nvim-treesitter", { ["do"] = ":TSUpdate" }) --improved syntax
 Plug("mfussenegger/nvim-lint") --async linter
 Plug("stevearc/conform.nvim") --formatter
 Plug("nvim-tree/nvim-tree.lua") --file explorer
@@ -52,9 +52,6 @@ Plug("folke/trouble.nvim") --pretty diagnostics
 Plug("smjonas/inc-rename.nvim") --better incremental changes
 Plug("rachartier/tiny-code-action.nvim") --tiny code actions
 
-Plug("mason-org/mason.nvim") --packager to install linters & lsps
-Plug("WhoIsSethDaniel/mason-tool-installer.nvim") --install them
-
 vim.call("plug#end")
 
 -- Configs
@@ -67,6 +64,7 @@ require("config.diagnostics")
 -- Plugins
 
 require("plugins.lualine")
+require("plugins.barbar")
 require("plugins.colorscheme")
 require("plugins.which-key")
 require("plugins.tree-sitter")
@@ -80,6 +78,7 @@ require("plugins.comment")
 require("plugins.fzf-lua")
 require("plugins.ibl")
 require("plugins.fterm")
+require("plugins.luasnip")
 require("plugins.blink")
 require("plugins.comfy-relative-numbers")
 require("plugins.mini-move") --better line moves (no lag)
@@ -90,5 +89,3 @@ require("lsp.inc-rename")
 require("lsp.lspkind")
 require("lsp.tiny-code-actions")
 require("lsp.trouble")
-require("lsp.mason")
-require("lsp.mason-tool-installer")
