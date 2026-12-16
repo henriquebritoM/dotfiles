@@ -40,7 +40,7 @@ export FFMPEG_DATADIR="$XDG_CONFIG_HOME/ffmpeg"
 # export WINEPREFIX="$XDG_DATA_HOME/wineprefixes/default" # I don't use wine, but this is nice to keep
 export DOCKER_CONFIG="$XDG_CONFIG_HOME"/docker
 
-export FZF_DEFAULT_OPTS="--style minimal --color 16 --layout=reverse --height 30% --preview='bat -p --color=always {}'"
+export FZF_DEFAULT_OPTS="--style minimal --color 16 --layout=reverse --height 50% --preview='bat -p --color=always {}' --bind 'tab:down,shift-tab:up,alt-j:preview-down,alt-k:preview-up'"
 export FZF_CTRL_R_OPTS="--style minimal --color 16 --info inline --no-sort --no-preview" # separate opts for history widget
 export MANPAGER="less -R --use-color -Dd+r -Du+b" # colored man pages
 
@@ -59,6 +59,7 @@ typeset -U path # No duplicates
 # export PATH="$XDG_CONFIG_HOME/scripts:$PATH" # don't know how to use it
 path+=("$CARGO_HOME/bin")
 path+=("$HOME/.opencode/bin")
+path+=("$HOME/Applications/")
 path+=(".")
 
 export PATH
