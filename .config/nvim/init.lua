@@ -42,7 +42,8 @@ Plug("mluders/comfy-line-numbers.nvim") --better relative numbers
 Plug("nvim-mini/mini.move") --better line moves (no lag)
 Plug("nvim-mini/mini.trailspace") --highlight trailspace
 
-Plug("saghen/blink.cmp", { ["branch"] = "v1" })
+Plug("rafamadriz/friendly-snippets")
+Plug("saghen/blink.cmp", { ["tag"] = "v1.*" })
 Plug("L3MON4D3/LuaSnip", { ["tag"] = "v2.5.0", ["do"] = "make install_jsregexp" })
 Plug("rafamadriz/friendly-snippets") --better cmp snippets
 
