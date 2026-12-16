@@ -58,7 +58,7 @@ end, { expr = true, desc = "up" })
 map("n", "<leader>e", ":NvimTreeToggle<CR>", { desc = "Open file explorer" }) --open file explorer
 
 -- fzf and grep
-local fzf = require('fzf-lua')
+local fzf = require("fzf-lua")
 
 local fzf_grep_home = function()
 	fzf.files({ cwd = "~/" })
@@ -81,26 +81,26 @@ map("n", "<leader>xq", "<Cmd>Trouble qflist toggle<CR>", { desc = "Quick fix lis
 
 -- Options
 local toggle_trailspace_highlight = function()
-  -- Alterna o estado local do buffer
-  local is_disabled = not vim.b.minitrailspace_disable
-  vim.b.minitrailspace_disable = is_disabled
+	-- Alterna o estado local do buffer
+	local is_disabled = not vim.b.minitrailspace_disable
+	vim.b.minitrailspace_disable = is_disabled
 
-  if is_disabled then
-    MiniTrailspace.unhighlight()
-    print("Trailspace disabled for this buffer")
-  else
-    -- Ativa explicitamente no buffer atual
-    vim.b.minitrailspace_disable = nil -- É mais seguro remover/setar nil para voltar ao padrão do plugin
-    MiniTrailspace.highlight()
-    print("Trailspace enabled for this buffer")
-  end
+	if is_disabled then
+		MiniTrailspace.unhighlight()
+		print("Trailspace disabled for this buffer")
+	else
+		-- Ativa explicitamente no buffer atual
+		vim.b.minitrailspace_disable = nil -- É mais seguro remover/setar nil para voltar ao padrão do plugin
+		MiniTrailspace.highlight()
+		print("Trailspace enabled for this buffer")
+	end
 end
 
-map("n", "<leader><leader>h", toggle_trailspace_highlight , { desc = "Toggle Trailspace highlight in buffer " })
+map("n", "<leader><leader>h", toggle_trailspace_highlight, { desc = "Toggle Trailspace highlight in buffer " })
 
 --lsp
 
-local tiny_code_action = require('tiny-code-action')
+local tiny_code_action = require("tiny-code-action")
 
 local goto_def = function()
 	fzf.lsp_definitions({ jump1 = true })
@@ -139,9 +139,10 @@ map("n", "n", "nzzzv", { desc = "Next match (centered)" })
 map("n", "N", "Nzzzv", { desc = "Previous match (centered)" })
 
 map({ "n", "v" }, "<leader>x", '"_d', { desc = "Delete without yanking" })
-map({ "n", "v" }, "<leader>p", '"_p', { desc = "Paste without yanking" })
+map("x", "<leader>p", "P", { desc = "Paste without yanking" })
 
 -- Mappings moved to mini-move, as it offers better functionality
+-- But they are the same as listed here
 --[[
 map("n", "<A-j>", "<Cmd>m .+1<CR>==", { desc = "Move line down" })
 map("n", "<A-k>", "<Cmd>m .-2<CR>==", { desc = "Move line up" })
@@ -149,6 +150,7 @@ map("v", "<A-j>", "<Cmd>m '>+1<CR>gv=gv<CR>==", { desc = "Move selection down" }
 map("v", "<A-k>", "<Cmd>m '<-2<CR>gv=gv<CR>==", { desc = "Move selection up" })
 ]]
 
+-- Tabs and identation
 map("v", "<S-Tab>", "<gv", { desc = "unident selection" })
 map("v", "<Tab>", ">gv", { desc = "indent selection" })
 
@@ -158,28 +160,59 @@ map("n", "<Tab>", ">>", { desc = "indent current line" })
 map("n", "<C-d>", "<C-d>zz", { desc = "Half page down (centered)" })
 map("n", "<C-u>", "<C-u>zz", { desc = "Half page up (centered)" })
 
-local togle_relative_number = function() --toggle relative vs absolute line numbers
-	if vim.wo.relativenumber then
-		vim.wo.relativenumber = false
-		vim.wo.number = true
-	else
+local number_state = {
+	relative = 0,
+	confy = 1,
+	canonical = 2,
+}
+
+local current_number_state = number_state.confy
+
+local apply_number_mode = function(state)
+	vim.wo.number = true
+
+	if state == number_state.relative then
+		pcall(function()
+			require("comfy-line-numbers").disable()
+		end)
 		vim.wo.relativenumber = true
+		vim.notify("Line numbers: relative", vim.log.levels.INFO)
+	elseif state == number_state.confy then
+		vim.wo.relativenumber = true
+		local ok, comfy = pcall(require, "comfy-line-numbers")
+		if ok and comfy.enable then
+			pcall(comfy.enable)
+		end
+		vim.notify("Line numbers: comfy-relative", vim.log.levels.INFO)
+	elseif state == number_state.canonical then
+		pcall(function()
+			require("comfy-line-numbers").disable()
+		end)
+		vim.wo.relativenumber = false
+		vim.notify("Line numbers: canonical", vim.log.levels.INFO)
 	end
 end
 
-local togle_ghost_types = function()
-  local current_buf = vim.api.nvim_get_current_buf()
-  
-	local is_enabled = vim.lsp.inlay_hint.is_enabled({ bufnr = current_buf })
+apply_number_mode(current_number_state)
 
-  vim.lsp.inlay_hint.enable(not is_enabled, { bufnr = current_buf })
-  
-  if not is_enabled then
-    vim.notify("Ghost Types: OFF", vim.log.levels.INFO)
-  else
-    vim.notify("Ghost Types: ON", vim.log.levels.WARN)
-  end
+local toggle_number_mode = function()
+	current_number_state = (current_number_state + 1) % 3
+	apply_number_mode(current_number_state)
 end
 
-map("n", "<leader>h", togle_ghost_types, { desc = "togle ghost types"})
-map("n", "<leader>nn", togle_relative_number, { desc = "Togle relative numbers" })
+local togle_ghost_types = function()
+	local current_buf = vim.api.nvim_get_current_buf()
+
+	local is_enabled = vim.lsp.inlay_hint.is_enabled({ bufnr = current_buf })
+
+	vim.lsp.inlay_hint.enable(not is_enabled, { bufnr = current_buf })
+
+	if not is_enabled then
+		vim.notify("Ghost Types: OFF", vim.log.levels.INFO)
+	else
+		vim.notify("Ghost Types: ON", vim.log.levels.WARN)
+	end
+end
+
+map("n", "<leader>h", togle_ghost_types, { desc = "togle ghost types" })
+map("n", "<leader>nn", toggle_number_mode, { desc = "Togle relative numbers" })
